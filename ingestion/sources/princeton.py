@@ -86,7 +86,7 @@ CENTERS = {
         lat=40.3604,
         lng=-74.6560,
         neighborhood="Princeton (Fellowship in Prayer)",
-        tradition=Tradition.VIPASSANA,
+        tradition=Tradition.THERAVADA,
         notes=(
             "Princeton Insight Meditation (PIM) is a Vipassana / Insight Meditation "
             "community in Princeton, NJ, meeting at Fellowship in Prayer (291 "
