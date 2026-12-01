@@ -3912,6 +3912,91 @@ const SITS = [
     source_url: "https://anattasatimagga.org", event_url: "https://anattasatimagga.org/practice/meditation/",
   },
 
+  // ── Asheville Shambhala Meditation Center — Tibetan/Shambhala. asheville.shambhala.org
+  // 60 N Merrimon Ave, Suite 113 (Shops at Reynolds Village), Asheville NC 28804.
+  // Cloudflare blocks iCal; seeded recurring.
+  {
+    org_id: "asheville_shambhala", org_name: "Asheville Shambhala Meditation Center",
+    title: "Thursday Evening Sitting Meditation",
+    days: ["Thursday"], time: { h: 18, m: 0 }, duration_min: 60,
+    address: "60 N Merrimon Ave, Suite 113", city: "Asheville", state: "NC", neighborhood: "North Asheville",
+    lat: 35.5952, lng: -82.5551, tradition: "tibetan", location_type: "in-person",
+    notes: "Thursday Evening Sitting Meditation (6–7pm) at Asheville Shambhala Meditation Center, 60 N Merrimon Ave Suite 113, Asheville NC 28804. Drop-in; free instruction available. Shambhala Buddhist tradition (Chogyam Trungpa lineage). asheville.shambhala.org.",
+    source_url: "https://asheville.shambhala.org", event_url: "https://asheville.shambhala.org/programs/regular-programs/",
+  },
+  {
+    org_id: "asheville_shambhala", org_name: "Asheville Shambhala Meditation Center",
+    title: "Sunday Morning Sitting Meditation",
+    days: ["Sunday"], time: { h: 10, m: 0 }, duration_min: 120,
+    address: "60 N Merrimon Ave, Suite 113", city: "Asheville", state: "NC", neighborhood: "North Asheville",
+    lat: 35.5952, lng: -82.5551, tradition: "tibetan", location_type: "in-person",
+    notes: "Sunday Morning Sitting Meditation (10am–12pm) at Asheville Shambhala Meditation Center, 60 N Merrimon Ave Suite 113, Asheville NC 28804. Sitting meditation with chants; drop-in welcome; free instruction available. Shambhala Buddhist tradition. asheville.shambhala.org.",
+    source_url: "https://asheville.shambhala.org", event_url: "https://asheville.shambhala.org/programs/regular-programs/",
+  },
+
+  // ── Kalyāṇa-Mitta Meditation Center — Thai Forest Theravada. mittameditation.com
+  // 122 Arlington St, Unit B, Asheville NC 28801. Resident monk Ajahn Kumāro Bhikkhu (Ajahn Chah lineage).
+  {
+    org_id: "kalyana_mitta_asheville", org_name: "Kalyāṇa-Mitta Meditation Center",
+    title: "Morning Meditation",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], time: { h: 6, m: 30 }, duration_min: 60,
+    address: "122 Arlington St, Unit B", city: "Asheville", state: "NC", neighborhood: "Downtown Asheville",
+    lat: 35.5750, lng: -82.5565, tradition: "theravada", location_type: "in-person",
+    notes: "Weekday Morning Meditation (6:30–7:30am, Mon–Fri) at Kalyāṇa-Mitta Meditation Center, 122 Arlington St Unit B, Asheville NC 28801. Thai Forest Theravada (Ajahn Chah lineage), led by resident monk Ajahn Kumāro Bhikkhu. Open to all; free. mittameditation.com.",
+    source_url: "https://www.mittameditation.com", event_url: "https://www.mittameditation.com/group-meditation/",
+  },
+  {
+    org_id: "kalyana_mitta_asheville", org_name: "Kalyāṇa-Mitta Meditation Center",
+    title: "Weekend Morning Meditation",
+    days: ["Saturday", "Sunday"], time: { h: 6, m: 30 }, duration_min: 120,
+    address: "122 Arlington St, Unit B", city: "Asheville", state: "NC", neighborhood: "Downtown Asheville",
+    lat: 35.5750, lng: -82.5565, tradition: "theravada", location_type: "in-person",
+    notes: "Weekend Morning Meditation (6:30–8:30am, Sat–Sun) at Kalyāṇa-Mitta Meditation Center, 122 Arlington St Unit B, Asheville NC 28801. Extended morning sit; Thai Forest Theravada. Open to all; free. mittameditation.com.",
+    source_url: "https://www.mittameditation.com", event_url: "https://www.mittameditation.com/group-meditation/",
+  },
+  {
+    org_id: "kalyana_mitta_asheville", org_name: "Kalyāṇa-Mitta Meditation Center",
+    title: "Evening Meditation",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], time: { h: 17, m: 30 }, duration_min: 60,
+    address: "122 Arlington St, Unit B", city: "Asheville", state: "NC", neighborhood: "Downtown Asheville",
+    lat: 35.5750, lng: -82.5565, tradition: "theravada", location_type: "in-person",
+    notes: "Evening Meditation (5:30–6:30pm, daily) at Kalyāṇa-Mitta Meditation Center, 122 Arlington St Unit B, Asheville NC 28801. Thai Forest Theravada (Ajahn Chah lineage), led by resident monk Ajahn Kumāro Bhikkhu. Open to all; free. mittameditation.com.",
+    source_url: "https://www.mittameditation.com", event_url: "https://www.mittameditation.com/group-meditation/",
+  },
+
+  // ── Urban Dharma — Drikung Kagyu Tibetan. udharmanc.com
+  // 697 C Haywood Rd, West Asheville NC 28806. Teacher: Hun Lye (vajra master, Drikung Kagyu).
+  {
+    org_id: "urban_dharma_asheville", org_name: "Urban Dharma",
+    title: "Open Sangha",
+    days: ["Thursday"], time: { h: 19, m: 30 }, duration_min: 90,
+    address: "697 C Haywood Rd", city: "Asheville", state: "NC", neighborhood: "West Asheville",
+    lat: 35.5775, lng: -82.5820, tradition: "tibetan", location_type: "in-person",
+    notes: "Thursday Open Sangha (7:30–9pm) at Urban Dharma, 697 C Haywood Rd, West Asheville NC 28806. Guided meditation followed by dharma discussion; open to all, drop-in welcome. Drikung Kagyu Tibetan Buddhist tradition, led by Hun Lye (vajra master). Free or by donation. udharmanc.com.",
+    source_url: "https://www.udharmanc.com", event_url: "https://www.udharmanc.com/programs",
+  },
+  {
+    org_id: "urban_dharma_asheville", org_name: "Urban Dharma",
+    title: "Calm Abiding (Shamatha) Meditation",
+    days: ["Tuesday"], time: { h: 19, m: 30 }, duration_min: 60,
+    address: "697 C Haywood Rd", city: "Asheville", state: "NC", neighborhood: "West Asheville",
+    lat: 35.5775, lng: -82.5820, tradition: "tibetan", location_type: "in-person",
+    notes: "Tuesday Calm Abiding / Shamatha (7:30–8:30pm) at Urban Dharma, 697 C Haywood Rd, West Asheville NC 28806. Structured shamatha meditation practice; suitable for beginners and experienced. Drikung Kagyu Tibetan tradition. Free or by donation. udharmanc.com.",
+    source_url: "https://www.udharmanc.com", event_url: "https://www.udharmanc.com/programs",
+  },
+
+  // ── Integrated Dharma — Southern Dharma Retreat Center weekly sit. southerndharma.org
+  // 227 Edgewood Rd (Asheville Friends Meeting), Asheville NC 28804. Teacher: David McKay.
+  {
+    org_id: "integrated_dharma_asheville", org_name: "Integrated Dharma",
+    title: "Sunday Evening Community Sit",
+    days: ["Sunday"], time: { h: 18, m: 0 }, duration_min: 90,
+    address: "227 Edgewood Rd", city: "Asheville", state: "NC", neighborhood: "North Asheville",
+    lat: 35.6182, lng: -82.5564, tradition: "zen", location_type: "in-person",
+    notes: "Sunday Evening Community Sit (6–7:30pm) at Asheville Friends Meeting, 227 Edgewood Rd, Asheville NC 28804. Led by David McKay (18 years Zen monastery training), sponsored by Southern Dharma Retreat Center. Tea, guided/silent meditation, dharma talk, and discussion. Nonsectarian approach. Drop-in; free. southerndharma.org.",
+    source_url: "https://southerndharma.org/programs-in-asheville-and-online/", event_url: "https://southerndharma.org/programs-in-asheville-and-online/",
+  },
+
   // Burlington Buddhist Sangha — Insight/Theravada. burlingtonbuddhist.org
   // 1st, 2nd, 3rd Sundays in-person; 4th Sunday Zoom-only (not seeded)
   {

@@ -25,14 +25,36 @@ Centers included:
     Sun 10am in-person + Zoom. Lay Soto Zen sangha on 7 quiet acres, West Asheville.
     No iCal; seeded recurring.
 
-Research notes (2026-05-23):
-  - Je Tsongkhapa Kadampa (meditationinasheville.org, 1070 Tunnel Rd): iCal shows all
-    events at "Zen Rabbit Yoga, Travelers Rest, SC 29690" — not in Asheville. Classes
-    appear to have moved to Travelers Rest SC satellite location. Skipped.
-  - Southern Dharma Retreat Center (Hot Springs, NC): retreat-only, no drop-in. Skip.
-  - Windhorse Zen Community: monastic residential center, not drop-in public sits. Skip.
-  - Urban Dharma NC (udharmanc.com): Sri Lankan Theravada temple — community-focused,
-    no confirmed public drop-in sits. Deferred.
+  - Asheville Shambhala Meditation Center (asheville_shambhala) — Tibetan/Shambhala
+    60 N Merrimon Ave, Suite 113, Asheville NC 28804. asheville.shambhala.org
+    Thu 6–7pm sitting + Sun 10am–12pm sitting. Free instruction available.
+    Cloudflare-blocked iCal; seeded recurring.
+
+  - Kalyāṇa-Mitta Meditation Center (kalyana_mitta_asheville) — Theravada (Thai Forest)
+    122 Arlington St, Unit B, Asheville NC 28801. mittameditation.com
+    Daily 6:30am (Mon–Fri 1hr, Sat–Sun 2hr); daily 5:30pm (1hr). Resident monk.
+    No iCal; seeded recurring.
+
+  - Urban Dharma (urban_dharma_asheville) — Tibetan (Drikung Kagyu)
+    697 C Haywood Rd, Asheville NC 28806. udharmanc.com
+    Thu 7:30–9pm Open Sangha (guided meditation + discussion); Tue 7:30–8:30pm
+    Calm Abiding (Shamatha). Squarespace, no iCal; seeded recurring.
+
+  - Integrated Dharma (integrated_dharma_asheville) — Zen / Nonsectarian
+    227 Edgewood Rd, Asheville NC 28804 (Asheville Friends Meeting). southerndharma.org
+    Sun 6–7:30pm weekly community sit. Teacher: David McKay (18 yrs Zen training).
+    No iCal; seeded recurring.
+
+Research notes:
+  - 2026-05-23: Je Tsongkhapa Kadampa (meditationinasheville.org, 1070 Tunnel Rd): iCal
+    shows all events at "Zen Rabbit Yoga, Travelers Rest, SC 29690" — not in Asheville.
+    Classes appear to have moved to Travelers Rest SC satellite location. Skipped.
+  - 2026-05-23: Southern Dharma Retreat Center (Hot Springs, NC): retreat-only. Skip.
+  - 2026-05-23: Windhorse Zen Community: monastic residential, not drop-in. Skip.
+  - 2026-12-01: Urban Dharma NC confirmed Drikung Kagyu (Hun Lye, vajra master). Earlier
+    note as "Sri Lankan Theravada" was incorrect. Added Thu Open Sangha + Tue Calm Abiding.
+  - 2026-12-01: Great Tree Zen Women's Temple (Alexander NC, ~20 min away): mostly
+    Zoom/RSVP; in-person requires advance registration. Deferred.
 """
 
 from data.schemas.event import Center, Tradition
@@ -123,6 +145,88 @@ CENTERS = {
             "recitations, and a dharma class — in-person at 32 Mineral Dust Drive or "
             "via Zoom. Second Sunday includes new-student orientation. Teacher: Sujata "
             "(Nancy Hampton). Free; donations welcome. Contact: nancy@anattasatimagga.org."
+        ),
+    ),
+    "asheville_shambhala": Center(
+        id="asheville_shambhala",
+        name="Asheville Shambhala Meditation Center",
+        url="https://asheville.shambhala.org",
+        address="60 N Merrimon Ave, Suite 113",
+        city="Asheville",
+        state="NC",
+        zip_code="28804",
+        lat=35.5952,
+        lng=-82.5551,
+        neighborhood="North Asheville",
+        tradition=Tradition.TIBETAN,
+        notes=(
+            "Asheville Shambhala Meditation Center offers sitting meditation in the "
+            "Shambhala Buddhist tradition (Chogyam Trungpa lineage). Thursday 6–7pm: "
+            "drop-in sitting meditation (free instruction available). Sunday 10am–12pm: "
+            "sitting meditation with chants (free instruction available). Both sessions "
+            "drop-in and free. Located in Shops at Reynolds Village, Suite 113."
+        ),
+    ),
+    "kalyana_mitta_asheville": Center(
+        id="kalyana_mitta_asheville",
+        name="Kalyāṇa-Mitta Meditation Center",
+        url="https://www.mittameditation.com",
+        address="122 Arlington St, Unit B",
+        city="Asheville",
+        state="NC",
+        zip_code="28801",
+        lat=35.5750,
+        lng=-82.5565,
+        neighborhood="Downtown Asheville",
+        tradition=Tradition.THERAVADA,
+        notes=(
+            "Kalyāṇa-Mitta Meditation Center is a Thai Forest Theravada center in "
+            "downtown Asheville led by resident monk Ajahn Kumāro Bhikkhu (Ajahn Chah "
+            "lineage). One of the most active daily schedules in the region: Mon–Fri "
+            "6:30–7:30am and Sat–Sun 6:30–8:30am morning meditation; daily 5:30–6:30pm "
+            "evening meditation. 1st Sunday 11am–1pm introduction to meditation workshop. "
+            "Open to all; free."
+        ),
+    ),
+    "urban_dharma_asheville": Center(
+        id="urban_dharma_asheville",
+        name="Urban Dharma",
+        url="https://www.udharmanc.com",
+        address="697 C Haywood Rd",
+        city="Asheville",
+        state="NC",
+        zip_code="28806",
+        lat=35.5775,
+        lng=-82.5820,
+        neighborhood="West Asheville",
+        tradition=Tradition.TIBETAN,
+        notes=(
+            "Urban Dharma is a nonsectarian public Buddhist center in West Asheville, "
+            "rooted in the Drikung Kagyu Tibetan Buddhist tradition under teacher Hun Lye "
+            "(vajra master). Thursday 7:30–9pm Open Sangha: guided meditation and dharma "
+            "discussion, open to all. Tuesday 7:30–8:30pm Calm Abiding (Shamatha): "
+            "structured shamatha practice class. Also offers Tibetan practice (Wed), "
+            "and Recovery Dharma sessions. Free or by donation."
+        ),
+    ),
+    "integrated_dharma_asheville": Center(
+        id="integrated_dharma_asheville",
+        name="Integrated Dharma",
+        url="https://southerndharma.org/programs-in-asheville-and-online/",
+        address="227 Edgewood Rd",
+        city="Asheville",
+        state="NC",
+        zip_code="28804",
+        lat=35.6182,
+        lng=-82.5564,
+        neighborhood="North Asheville",
+        tradition=Tradition.ZEN,
+        notes=(
+            "Integrated Dharma is a weekly community sit in Asheville led by David McKay "
+            "(18 years Zen monastery training), sponsored by Southern Dharma Retreat "
+            "Center. Sunday 6–7:30pm at Asheville Friends Meeting (227 Edgewood Rd): "
+            "tea, guided and silent meditation, dharma talk and discussion. "
+            "Nonsectarian, drawing from multiple Buddhist traditions. Drop-in; free."
         ),
     ),
 }

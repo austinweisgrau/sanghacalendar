@@ -4868,6 +4868,91 @@ CENTERS = {
             "(Nancy Hampton). Free; donations welcome."
         ),
     },
+    "asheville_shambhala": {
+        "id": "asheville_shambhala",
+        "name": "Asheville Shambhala Meditation Center",
+        "tradition": "tibetan",
+        "url": "https://asheville.shambhala.org",
+        "address": "60 N Merrimon Ave, Suite 113",
+        "city": "Asheville",
+        "state": "NC",
+        "zip": "28804",
+        "lat": 35.5952,
+        "lng": -82.5551,
+        "neighborhood": "North Asheville",
+        "bio": (
+            "Asheville Shambhala Meditation Center is part of the global Shambhala "
+            "network, rooted in the Tibetan Buddhist teachings of Chogyam Trungpa Rinpoche "
+            "and Sakyong Mipham. Thursday 6–7pm: drop-in sitting meditation with free "
+            "instruction available. Sunday 10am–12pm: sitting meditation with chants — "
+            "also drop-in with free instruction. Located in the Shops at Reynolds Village, "
+            "Suite 113, North Asheville."
+        ),
+    },
+    "kalyana_mitta_asheville": {
+        "id": "kalyana_mitta_asheville",
+        "name": "Kalyāṇa-Mitta Meditation Center",
+        "tradition": "theravada",
+        "url": "https://www.mittameditation.com",
+        "address": "122 Arlington St, Unit B",
+        "city": "Asheville",
+        "state": "NC",
+        "zip": "28801",
+        "lat": 35.5750,
+        "lng": -82.5565,
+        "neighborhood": "Downtown Asheville",
+        "bio": (
+            "Kalyāṇa-Mitta ('spiritual friendship') Meditation Center is a Thai Forest "
+            "Theravada center in downtown Asheville led by resident monk Ajahn Kumāro "
+            "Bhikkhu in the Ajahn Chah lineage. One of the most active daily schedules "
+            "in the Southeast: weekday mornings Mon–Fri 6:30–7:30am, weekend mornings "
+            "Sat–Sun 6:30–8:30am, and daily evenings 5:30–6:30pm. First Sunday: "
+            "11am–1pm introduction to meditation workshop. All sessions open to all, free."
+        ),
+    },
+    "urban_dharma_asheville": {
+        "id": "urban_dharma_asheville",
+        "name": "Urban Dharma",
+        "tradition": "tibetan",
+        "url": "https://www.udharmanc.com",
+        "address": "697 C Haywood Rd",
+        "city": "Asheville",
+        "state": "NC",
+        "zip": "28806",
+        "lat": 35.5775,
+        "lng": -82.5820,
+        "neighborhood": "West Asheville",
+        "bio": (
+            "Urban Dharma is a nonsectarian public Buddhist center in West Asheville "
+            "grounded in the Drikung Kagyu Tibetan tradition, led by teacher Hun Lye "
+            "(vajra master in the Drikung Kagyu lineage). Thursday 7:30–9pm Open Sangha "
+            "is the most accessible drop-in: guided meditation and dharma discussion open "
+            "to all. Tuesday 7:30–8:30pm Calm Abiding (Shamatha) teaches foundational "
+            "meditation practice. Also offers Wednesday Tibetan practice (new members "
+            "1st Wed only) and Recovery Dharma sessions."
+        ),
+    },
+    "integrated_dharma_asheville": {
+        "id": "integrated_dharma_asheville",
+        "name": "Integrated Dharma",
+        "tradition": "zen",
+        "url": "https://southerndharma.org/programs-in-asheville-and-online/",
+        "address": "227 Edgewood Rd",
+        "city": "Asheville",
+        "state": "NC",
+        "zip": "28804",
+        "lat": 35.6182,
+        "lng": -82.5564,
+        "neighborhood": "North Asheville",
+        "bio": (
+            "Integrated Dharma is a weekly Asheville community sit led by David McKay, "
+            "who trained for 18 years in Zen monasteries before relocating to Appalachia. "
+            "Sponsored by Southern Dharma Retreat Center (Hot Springs, NC). Sunday "
+            "6–7:30pm at Asheville Friends Meeting (227 Edgewood Rd): tea, guided and "
+            "silent meditation, dharma talk, and discussion. Nonsectarian approach drawing "
+            "from multiple Buddhist traditions. Drop-in welcome; free."
+        ),
+    },
     "burlington_shambhala": {
         "id": "burlington_shambhala",
         "name": "Burlington Shambhala Meditation Center",
