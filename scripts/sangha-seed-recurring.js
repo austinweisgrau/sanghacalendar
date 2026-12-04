@@ -7417,6 +7417,25 @@ const SITS = [
     notes: "Thursday Evening Meditation (7:30–9:00pm ET) at Phap Hoa Buddhist Temple, 85 Prospect Street, Vernon CT. Dharma Flower Sangha: sitting and walking meditation in the Plum Village / Thich Nhat Hanh tradition. Drop-in welcome; no experience required; free (donations appreciated). Cushions and chairs provided. @dharmaflowerct on Instagram. dharmaflowerct.com.",
     source_url: "https://dharmaflowerct.com", event_url: "https://dharmaflowerct.com",
   },
+  // ---- Connecticut — New Haven additions (heartbeat 129) ----
+  {
+    org_id: "elm_community_insight", org_name: "Elm Community Insight",
+    title: "Saturday Morning Sit",
+    days: ["Saturday"], time: { h: 10, m: 30 }, duration_min: 90,
+    address: "133 Elm Street", city: "New Haven", state: "CT", neighborhood: "Downtown New Haven",
+    lat: 41.3077, lng: -72.9312, tradition: "theravada", location_type: "in-person",
+    notes: "Saturday Morning Sit (10:30 AM–12:00 PM) at New Haven Free Public Library, 133 Elm Street (Ives Main Branch, Phillip Marrett Room). Elm Community Insight (ECI): guided sitting meditation and discussion in the Theravada / Insight Meditation tradition. Open to adults 19+; drop-in welcome; no experience required; free. elmcommunityinsight.org.",
+    source_url: "https://www.elmcommunityinsight.org", event_url: "https://www.elmcommunityinsight.org",
+  },
+  {
+    org_id: "elm_city_zen", org_name: "Elm City Zen",
+    title: "Wednesday Morning Zazen",
+    days: ["Wednesday"], time: { h: 7, m: 30 }, duration_min: 60,
+    address: "305 St. Ronan Street", city: "New Haven", state: "CT", neighborhood: "East Rock, New Haven",
+    lat: 41.3230, lng: -72.9245, tradition: "zen", location_type: "in-person",
+    notes: "Wednesday Morning Zazen (7:30–8:30 AM) at Bethesda Lutheran Church, 305 St. Ronan Street, New Haven CT (East Rock). Elm City Zen: seated Zen meditation (zazen) and kinhin (walking meditation). Non-dogmatic, non-sectarian Zen. Walk-ins welcome; no experience required; free. elmcityzen.com.",
+    source_url: "https://elmcityzen.com", event_url: "https://elmcityzen.com",
+  },
   // ---- Princeton / Central NJ expansion (Phase 3, heartbeat 127) ----
   {
     org_id: "princeton_insight_meditation", org_name: "Princeton Insight Meditation",

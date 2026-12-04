@@ -9280,6 +9280,50 @@ CENTERS = {
         ),
     },
     # -----------------------------------------------------------------------
+    # Connecticut — New Haven additions (heartbeat 129)
+    # -----------------------------------------------------------------------
+    "elm_community_insight": {
+        "id": "elm_community_insight",
+        "name": "Elm Community Insight",
+        "url": "https://www.elmcommunityinsight.org",
+        "address": "133 Elm Street",
+        "city": "New Haven",
+        "state": "CT",
+        "zip": "06510",
+        "lat": 41.3077,
+        "lng": -72.9312,
+        "neighborhood": "Downtown New Haven",
+        "tradition": "theravada",
+        "description": (
+            "Elm Community Insight (ECI) is a Theravada / Insight Meditation community "
+            "meeting in-person at the New Haven Free Public Library, 133 Elm Street "
+            "(Ives Main Branch, Phillip Marrett Room). Weekly Saturday Morning Sit: "
+            "10:30 AM–12:00 PM — guided sitting meditation and discussion. Open to "
+            "adults 19+; drop-in welcome; no experience required. Free. "
+            "elmcommunityinsight.org."
+        ),
+    },
+    "elm_city_zen": {
+        "id": "elm_city_zen",
+        "name": "Elm City Zen",
+        "url": "https://elmcityzen.com",
+        "address": "305 St. Ronan Street",
+        "city": "New Haven",
+        "state": "CT",
+        "zip": "06511",
+        "lat": 41.3230,
+        "lng": -72.9245,
+        "neighborhood": "East Rock, New Haven",
+        "tradition": "zen",
+        "description": (
+            "Elm City Zen is a non-dogmatic, non-sectarian Zen meditation community "
+            "meeting at Bethesda Lutheran Church, 305 St. Ronan Street, New Haven CT "
+            "(East Rock neighborhood). Weekly Wednesday Morning Zazen: 7:30–8:30 AM — "
+            "seated Zen meditation and kinhin (walking meditation). Walk-ins welcome; "
+            "no experience required; free. elmcityzen.com."
+        ),
+    },
+    # -----------------------------------------------------------------------
     # Princeton / Central NJ (heartbeat 127)
     # -----------------------------------------------------------------------
     "princeton_insight_meditation": {

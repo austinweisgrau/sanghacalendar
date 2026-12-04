@@ -57,6 +57,15 @@ Centers added (Phase 3 expansion — heartbeat 126):
     14 Bostwick Street, Lakeville CT 06039. moononwater.org
     Mon 7pm. RSVP required; no iCal; recurring seeded.
 
+Centers added (Phase 3 expansion — heartbeat 129):
+  - Elm Community Insight (elm_community_insight) — Theravada / Vipassana
+    133 Elm St (New Haven Free Public Library), New Haven CT 06510. elmcommunityinsight.org
+    Sat 10:30am in-person. No iCal; recurring seeded.
+
+  - Elm City Zen (elm_city_zen) — Zen (non-sectarian)
+    305 St. Ronan Street (Bethesda Lutheran Church), New Haven CT 06511. elmcityzen.com
+    Wed 7:30am in-person. No iCal; recurring seeded.
+
 Research notes (2026-11-25):
   - Moon On Water Meditation Group: Tibetan Dzogchen practice group, affiliated with
     Rangrig Yeshe; Spiritual Director: Shyalpa Rinpoche. Located at 14 Bostwick Street,
@@ -386,6 +395,48 @@ CENTERS = {
             "walking meditation. Open to all levels; drop-in welcome; free (donations "
             "appreciated). Cushions and chairs provided; no experience required. "
             "Instagram: @dharmaflowerct. dharmaflowerct.com."
+        ),
+    ),
+    "elm_community_insight": Center(
+        id="elm_community_insight",
+        name="Elm Community Insight",
+        url="https://www.elmcommunityinsight.org",
+        address="133 Elm Street",
+        city="New Haven",
+        state="CT",
+        zip_code="06510",
+        lat=41.3077,
+        lng=-72.9312,
+        neighborhood="Downtown New Haven",
+        tradition=Tradition.THERAVADA,
+        notes=(
+            "Elm Community Insight (ECI) is a Theravada / Insight Meditation "
+            "community meeting in-person at the New Haven Free Public Library, "
+            "133 Elm Street (Ives Main Branch), Phillip Marrett Room. Weekly "
+            "Saturday Morning Sit (10:30 AM–12:00 PM): guided sitting meditation "
+            "and discussion. Open to adults 19+; drop-in welcome; no experience "
+            "required. Free. Also occasional online-only sessions. "
+            "elmcommunityinsight.org."
+        ),
+    ),
+    "elm_city_zen": Center(
+        id="elm_city_zen",
+        name="Elm City Zen",
+        url="https://elmcityzen.com",
+        address="305 St. Ronan Street",
+        city="New Haven",
+        state="CT",
+        zip_code="06511",
+        lat=41.3230,
+        lng=-72.9245,
+        neighborhood="East Rock, New Haven",
+        tradition=Tradition.ZEN,
+        notes=(
+            "Elm City Zen is a non-dogmatic, non-sectarian Zen meditation community "
+            "meeting at Bethesda Lutheran Church, 305 St. Ronan Street, New Haven CT "
+            "(East Rock neighborhood). Weekly Wednesday Morning Zazen (7:30–8:30 AM): "
+            "seated Zen meditation and kinhin (walking meditation). Walk-ins welcome; "
+            "no experience required; free. elmcityzen.com."
         ),
     ),
 }
