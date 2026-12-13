@@ -20,6 +20,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import datetime, timezone
 
 import anthropic
@@ -189,15 +190,29 @@ Rules:
     return event
 
 
-def post_events(events: list[dict]) -> int:
-    resp = httpx.post(
-        f"{APP_URL}/api/admin/events",
-        headers={"Authorization": f"Bearer {INGEST_TOKEN}", "Content-Type": "application/json"},
-        json={"events": events},
-        timeout=30,
-    )
-    resp.raise_for_status()
-    return resp.json().get("upserted", 0)
+def post_events(events: list[dict], batch_size: int = 500) -> int:
+    """POST events in batches — the app runs gunicorn sync workers with a 60s
+    timeout, so a single 16k-event request gets killed mid-upsert (502)."""
+    upserted = 0
+    for i in range(0, len(events), batch_size):
+        batch = events[i:i + batch_size]
+        for attempt in range(1, 4):
+            try:
+                resp = httpx.post(
+                    f"{APP_URL}/api/admin/events",
+                    headers={"Authorization": f"Bearer {INGEST_TOKEN}", "Content-Type": "application/json"},
+                    json={"events": batch},
+                    timeout=60,
+                )
+                resp.raise_for_status()
+                break
+            except httpx.HTTPError as e:
+                log.warning(f"  batch {i // batch_size + 1} attempt {attempt} failed: {e}")
+                if attempt == 3:
+                    raise
+                time.sleep(5 * attempt)
+        upserted += resp.json().get("upserted", 0)
+    return upserted
 
 
 def main():
