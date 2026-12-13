@@ -9419,4 +9419,71 @@ CENTERS = {
             "coldmountainzen.org."
         ),
     },
+    # Northern NJ + Lambertville (heartbeat 131)
+    "empty_bowl_zendo": {
+        "id": "empty_bowl_zendo",
+        "name": "Empty Bowl Zendo",
+        "url": "https://www.emptybowlzendo.org",
+        "address": "36 South Street",
+        "city": "Morristown",
+        "state": "NJ",
+        "zip": "07960",
+        "lat": 40.7956,
+        "lng": -74.4795,
+        "neighborhood": "Morristown (Church of the Redeemer)",
+        "tradition": "zen",
+        "description": (
+            "Empty Bowl Zendo is a lay Zen community in the White Plum lineage of "
+            "Taizan Maezumi Roshi, meeting in the Parish House of the Church of the "
+            "Redeemer, 36 South St, Morristown NJ. Sunday zazen 9:00–10:30am and "
+            "Tuesday evening zazen with dharma talk 6:30–8:10pm, both in-person and "
+            "online; Monday 7:30am sit is online-only. New-student orientation is "
+            "usually the 1st Tuesday at 6:15pm. Welcomes people of all faiths or none. "
+            "No parking on the church lot. Free; donations welcome. emptybowlzendo.org."
+        ),
+    },
+    "dharmachakra_kadampa_nj": {
+        "id": "dharmachakra_kadampa_nj",
+        "name": "Dharmachakra Kadampa Buddhist Center",
+        "url": "https://www.meditatenj.org",
+        "address": "150 Main Street, 2nd Floor",
+        "city": "Millburn",
+        "state": "NJ",
+        "zip": "07041",
+        "lat": 40.7200,
+        "lng": -74.3071,
+        "neighborhood": "Millburn / Short Hills",
+        "tradition": "tibetan",
+        "description": (
+            "Dharmachakra Kadampa Buddhist Center is a New Kadampa Tradition "
+            "(NKT-IKBU) center on Main St in Millburn NJ, serving Short Hills, "
+            "Millburn, Maplewood and nearby communities for over 25 years. Weekly "
+            "General Program classes: Sunday 11am–12pm, Monday and Thursday "
+            "7–8:15pm (meditation & talk); Wednesday 11:30am and Saturday 9am "
+            "'Simply Meditate' 30-minute sessions. Monthly Saturday workshops. "
+            "Everyone welcome; drop-in. meditatenj.org."
+        ),
+    },
+    "menlha_kadampa": {
+        "id": "menlha_kadampa",
+        "name": "Menlha Kadampa Meditation Center",
+        "url": "https://www.meditationinnewjersey.org",
+        "address": "11 Music Mountain Blvd",
+        "city": "Lambertville",
+        "state": "NJ",
+        "zip": "08530",
+        "lat": 40.3795,
+        "lng": -74.9304,
+        "neighborhood": "Lambertville (Music Mountain)",
+        "tradition": "tibetan",
+        "description": (
+            "Menlha Kadampa Meditation Center is a New Kadampa Tradition (NKT-IKBU) "
+            "center in Lambertville NJ, near New Hope PA, now in its 29th year. "
+            "Resident teacher Gen Kelsang Chogyop. Weekly drop-in classes: Sunday "
+            "10:30am–12pm, Monday 7–8pm, Tuesday 9:15–10:30am, Wednesday 7–8pm, plus "
+            "Monday/Wednesday/Friday 12–12:30pm lunchtime meditation. Branch classes "
+            "in Doylestown PA and Hamilton NJ. On-site parking. $5–15 per class; no "
+            "one turned away for lack of funds. meditationinnewjersey.org."
+        ),
+    },
 }

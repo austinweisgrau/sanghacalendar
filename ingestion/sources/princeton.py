@@ -167,6 +167,27 @@ CENTERS = {
             "coldmountainzen.org."
         ),
     ),
+    "menlha_kadampa": Center(
+        id="menlha_kadampa",
+        name="Menlha Kadampa Meditation Center",
+        url="https://www.meditationinnewjersey.org",
+        address="11 Music Mountain Blvd",
+        city="Lambertville",
+        state="NJ",
+        zip_code="08530",
+        lat=40.3795,
+        lng=-74.9304,
+        neighborhood="Lambertville (Music Mountain)",
+        tradition=Tradition.TIBETAN,
+        notes=(
+            "Menlha Kadampa Meditation Center is a New Kadampa Tradition (NKT-IKBU) "
+            "center in Lambertville NJ (on-site parking), celebrating 29 years. "
+            "Weekly drop-in classes: Sun 10:30am–12pm, Mon 7–8pm, Tue 9:15–10:30am, "
+            "Wed 7–8pm, plus Mon/Wed/Fri 12–12:30pm lunchtime meditation. Branch "
+            "classes in Doylestown PA and Hamilton NJ. $5–15 per class or membership; "
+            "no one turned away. meditationinnewjersey.org."
+        ),
+    ),
 }
 
 # ---------------------------------------------------------------------------

@@ -7473,6 +7473,113 @@ const SITS = [
     notes: "Friday Evening Sit (7:00–8:30pm ET) in Murray Hall Room 302, 510 George St, New Brunswick NJ (Rutgers campus). Cold Mountain Zen: Rinzai Zen, directed by Kankan Roshi Kurt Spellmeyer. In-person + Zoom; tea and conversation afterward. All levels welcome; beginners welcome. Free. coldmountainzen.org.",
     source_url: "https://www.coldmountainzen.org", event_url: "https://www.coldmountainzen.org",
   },
+  // ---- Northern NJ + Lambertville (Phase 3, heartbeat 131) ----
+  {
+    org_id: "empty_bowl_zendo", org_name: "Empty Bowl Zendo",
+    title: "Sunday Morning Zazen",
+    days: ["Sunday"], time: { h: 9, m: 0 }, duration_min: 90,
+    address: "36 South Street", city: "Morristown", state: "NJ", neighborhood: "Morristown (Church of the Redeemer)",
+    lat: 40.7956, lng: -74.4795, tradition: "zen", location_type: "hybrid",
+    closed: [["2026-12-20", "2027-01-02"]],
+    notes: "Sunday Morning Zazen (9:00–10:30am ET). Empty Bowl Zendo, Parish House of the Church of the Redeemer, 36 South St, Morristown NJ. White Plum / Maezumi lineage lay Zen. In-person + online. No parking on church lot. Free; donations welcome. emptybowlzendo.org.",
+    source_url: "https://www.emptybowlzendo.org", event_url: "https://www.emptybowlzendo.org",
+  },
+  {
+    org_id: "empty_bowl_zendo", org_name: "Empty Bowl Zendo",
+    title: "Tuesday Evening Zazen & Dharma Talk",
+    days: ["Tuesday"], time: { h: 18, m: 30 }, duration_min: 100,
+    address: "36 South Street", city: "Morristown", state: "NJ", neighborhood: "Morristown (Church of the Redeemer)",
+    lat: 40.7956, lng: -74.4795, tradition: "zen", location_type: "hybrid",
+    closed: [["2026-12-20", "2027-01-02"]],
+    notes: "Tuesday Evening Zazen with dharma talk (6:30–8:10pm ET). New-student orientation usually 1st Tuesday 6:15pm. Empty Bowl Zendo, Parish House of the Church of the Redeemer, 36 South St, Morristown NJ. White Plum / Maezumi lineage lay Zen. In-person + online. No parking on church lot. Free; donations welcome. emptybowlzendo.org.",
+    source_url: "https://www.emptybowlzendo.org", event_url: "https://www.emptybowlzendo.org",
+  },
+  {
+    org_id: "dharmachakra_kadampa_nj", org_name: "Dharmachakra Kadampa Buddhist Center",
+    title: "Sunday Meditation & Talk",
+    days: ["Sunday"], time: { h: 11, m: 0 }, duration_min: 60,
+    address: "150 Main Street, 2nd Floor", city: "Millburn", state: "NJ", neighborhood: "Millburn / Short Hills",
+    lat: 40.72, lng: -74.3071, tradition: "tibetan", location_type: "in-person",
+    notes: "Sunday Meditation & Talk with Gen Kelsang Chogyop (11am–12pm ET). Dharmachakra Kadampa Buddhist Center, 150 Main St 2nd Floor, Millburn NJ. New Kadampa Tradition (NKT-IKBU). Drop-in; everyone welcome; class fee or membership. meditatenj.org.",
+    source_url: "https://www.meditatenj.org", event_url: "https://www.meditatenj.org/calendar",
+  },
+  {
+    org_id: "dharmachakra_kadampa_nj", org_name: "Dharmachakra Kadampa Buddhist Center",
+    title: "Meditation & Talk",
+    days: ["Monday", "Thursday"], time: { h: 19, m: 0 }, duration_min: 75,
+    address: "150 Main Street, 2nd Floor", city: "Millburn", state: "NJ", neighborhood: "Millburn / Short Hills",
+    lat: 40.72, lng: -74.3071, tradition: "tibetan", location_type: "in-person",
+    notes: "Evening Meditation & Talk (7:00–8:15pm ET). Dharmachakra Kadampa Buddhist Center, 150 Main St 2nd Floor, Millburn NJ. New Kadampa Tradition (NKT-IKBU). Drop-in; everyone welcome; class fee or membership. meditatenj.org.",
+    source_url: "https://www.meditatenj.org", event_url: "https://www.meditatenj.org/calendar",
+  },
+  {
+    org_id: "dharmachakra_kadampa_nj", org_name: "Dharmachakra Kadampa Buddhist Center",
+    title: "Simply Meditate",
+    days: ["Wednesday"], time: { h: 11, m: 30 }, duration_min: 30,
+    address: "150 Main Street, 2nd Floor", city: "Millburn", state: "NJ", neighborhood: "Millburn / Short Hills",
+    lat: 40.72, lng: -74.3071, tradition: "tibetan", location_type: "in-person",
+    notes: "Simply Meditate (11:30am–12pm ET), 30-min guided meditation. Dharmachakra Kadampa Buddhist Center, 150 Main St 2nd Floor, Millburn NJ. New Kadampa Tradition (NKT-IKBU). Drop-in; everyone welcome; class fee or membership. meditatenj.org.",
+    source_url: "https://www.meditatenj.org", event_url: "https://www.meditatenj.org/calendar",
+  },
+  {
+    org_id: "dharmachakra_kadampa_nj", org_name: "Dharmachakra Kadampa Buddhist Center",
+    title: "Simply Meditate",
+    days: ["Saturday"], time: { h: 9, m: 0 }, duration_min: 30,
+    address: "150 Main Street, 2nd Floor", city: "Millburn", state: "NJ", neighborhood: "Millburn / Short Hills",
+    lat: 40.72, lng: -74.3071, tradition: "tibetan", location_type: "in-person",
+    notes: "Simply Meditate (9:00–9:30am ET), 30-min guided meditation. Dharmachakra Kadampa Buddhist Center, 150 Main St 2nd Floor, Millburn NJ. New Kadampa Tradition (NKT-IKBU). Drop-in; everyone welcome; class fee or membership. meditatenj.org.",
+    source_url: "https://www.meditatenj.org", event_url: "https://www.meditatenj.org/calendar",
+  },
+  {
+    org_id: "menlha_kadampa", org_name: "Menlha Kadampa Meditation Center",
+    title: "Eight Meditations for Happiness",
+    days: ["Sunday"], time: { h: 10, m: 30 }, duration_min: 90,
+    address: "11 Music Mountain Blvd", city: "Lambertville", state: "NJ", neighborhood: "Lambertville (Music Mountain)",
+    lat: 40.3795, lng: -74.9304, tradition: "tibetan", location_type: "in-person",
+    closed: [["2026-12-24", "2026-12-30"]],
+    notes: "Sunday class (10:30am–12pm ET): meditation, chanted prayers, short talk, discussion. Suggested donation $15. Menlha Kadampa Meditation Center, 11 Music Mountain Blvd, Lambertville NJ (on-site parking). New Kadampa Tradition (NKT-IKBU). Drop-in, no registration; no one turned away for lack of funds. meditationinnewjersey.org.",
+    source_url: "https://www.meditationinnewjersey.org", event_url: "https://www.meditationinnewjersey.org/classes",
+  },
+  {
+    org_id: "menlha_kadampa", org_name: "Menlha Kadampa Meditation Center",
+    title: "Meditations for Relaxation, a Clear Mind and a Kind Heart",
+    days: ["Monday"], time: { h: 19, m: 0 }, duration_min: 60,
+    address: "11 Music Mountain Blvd", city: "Lambertville", state: "NJ", neighborhood: "Lambertville (Music Mountain)",
+    lat: 40.3795, lng: -74.9304, tradition: "tibetan", location_type: "in-person",
+    closed: [["2026-12-24", "2026-12-30"]],
+    notes: "Monday guided meditations (7–8pm ET) with Gen Kelsang Chogyop. $12 or free with membership. Menlha Kadampa Meditation Center, 11 Music Mountain Blvd, Lambertville NJ (on-site parking). New Kadampa Tradition (NKT-IKBU). Drop-in, no registration; no one turned away for lack of funds. meditationinnewjersey.org.",
+    source_url: "https://www.meditationinnewjersey.org", event_url: "https://www.meditationinnewjersey.org/classes",
+  },
+  {
+    org_id: "menlha_kadampa", org_name: "Menlha Kadampa Meditation Center",
+    title: "Talk & Meditation (Tuesday Morning)",
+    days: ["Tuesday"], time: { h: 9, m: 15 }, duration_min: 75,
+    address: "11 Music Mountain Blvd", city: "Lambertville", state: "NJ", neighborhood: "Lambertville (Music Mountain)",
+    lat: 40.3795, lng: -74.9304, tradition: "tibetan", location_type: "in-person",
+    closed: [["2026-12-24", "2026-12-30"]],
+    notes: "Tuesday morning talk & meditation (9:15–10:30am ET) with Gen Kelsang Chogyop. $15 or free with membership. Menlha Kadampa Meditation Center, 11 Music Mountain Blvd, Lambertville NJ (on-site parking). New Kadampa Tradition (NKT-IKBU). Drop-in, no registration; no one turned away for lack of funds. meditationinnewjersey.org.",
+    source_url: "https://www.meditationinnewjersey.org", event_url: "https://www.meditationinnewjersey.org/classes",
+  },
+  {
+    org_id: "menlha_kadampa", org_name: "Menlha Kadampa Meditation Center",
+    title: "Wednesday Evening Meditation Class",
+    days: ["Wednesday"], time: { h: 19, m: 0 }, duration_min: 60,
+    address: "11 Music Mountain Blvd", city: "Lambertville", state: "NJ", neighborhood: "Lambertville (Music Mountain)",
+    lat: 40.3795, lng: -74.9304, tradition: "tibetan", location_type: "in-person",
+    closed: [["2026-12-24", "2026-12-30"]],
+    notes: "Wednesday evening teaching + guided meditation (7–8pm ET). $12 or free with membership. Menlha Kadampa Meditation Center, 11 Music Mountain Blvd, Lambertville NJ (on-site parking). New Kadampa Tradition (NKT-IKBU). Drop-in, no registration; no one turned away for lack of funds. meditationinnewjersey.org.",
+    source_url: "https://www.meditationinnewjersey.org", event_url: "https://www.meditationinnewjersey.org/classes",
+  },
+  {
+    org_id: "menlha_kadampa", org_name: "Menlha Kadampa Meditation Center",
+    title: "Lunchtime Meditation",
+    days: ["Monday", "Wednesday", "Friday"], time: { h: 12, m: 0 }, duration_min: 30,
+    address: "11 Music Mountain Blvd", city: "Lambertville", state: "NJ", neighborhood: "Lambertville (Music Mountain)",
+    lat: 40.3795, lng: -74.9304, tradition: "tibetan", location_type: "in-person",
+    closed: [["2026-12-24", "2026-12-30"]],
+    notes: "Lunchtime Meditation (12–12:30pm ET). $5 or free with membership. Menlha Kadampa Meditation Center, 11 Music Mountain Blvd, Lambertville NJ (on-site parking). New Kadampa Tradition (NKT-IKBU). Drop-in, no registration; no one turned away for lack of funds. meditationinnewjersey.org.",
+    source_url: "https://www.meditationinnewjersey.org", event_url: "https://www.meditationinnewjersey.org/classes",
+  },
 ];
 
 const DAY_MAP = { Sunday:0, Monday:1, Tuesday:2, Wednesday:3, Thursday:4, Friday:5, Saturday:6 };
@@ -7499,6 +7606,12 @@ function generateInstances(sit, days_ahead = 90) {
     if (sit.dates) {
       const dateStr = `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
       if (!sit.dates.includes(dateStr)) continue;
+    }
+
+    // Skip holiday closures: closed = [["YYYY-MM-DD", "YYYY-MM-DD"], ...] (inclusive)
+    if (sit.closed) {
+      const dateStr = `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+      if (sit.closed.some(([from, to]) => dateStr >= from && dateStr <= to)) continue;
     }
 
     // If week_of_month provided, only generate on nth occurrence of weekday in month
