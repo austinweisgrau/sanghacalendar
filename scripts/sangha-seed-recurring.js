@@ -7662,20 +7662,30 @@ function generateInstances(sit, days_ahead = 90) {
 const allEvents = SITS.flatMap(s => generateInstances(s, 90));
 console.log(`Generated ${allEvents.length} event instances from ${SITS.length} recurring sits`);
 
-// POST to app
-const resp = await fetch(`${APP_URL}/api/admin/events`, {
-  method: "POST",
-  headers: {
-    "Authorization": `Bearer ${INGEST_TOKEN}`,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({ events: allEvents }),
-});
-
-if (!resp.ok) {
-  console.error(`POST failed: ${resp.status} ${await resp.text()}`);
-  process.exit(1);
+// POST to app in batches — gunicorn sync workers time out at 60s, so one
+// 11k-event request gets killed (502). 500 events/request stays well under.
+const BATCH = 500;
+let upserted = 0;
+for (let i = 0; i < allEvents.length; i += BATCH) {
+  const batch = allEvents.slice(i, i + BATCH);
+  let resp;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    resp = await fetch(`${APP_URL}/api/admin/events`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${INGEST_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ events: batch }),
+    });
+    if (resp.ok) break;
+    console.error(`  batch ${i / BATCH + 1} attempt ${attempt}: ${resp.status}`);
+    await Bun.sleep(5000 * attempt);
+  }
+  if (!resp.ok) {
+    console.error(`POST failed: ${resp.status} ${await resp.text()}`);
+    process.exit(1);
+  }
+  upserted += (await resp.json()).upserted || 0;
 }
-
-const result = await resp.json();
-console.log(`✓ ${result.upserted} events upserted`);
+console.log(`✓ ${upserted} events upserted`);
