@@ -48,7 +48,11 @@ def fetch_feed(
     resp = httpx.get(url, headers=headers, follow_redirects=True, timeout=15)
     resp.raise_for_status()
 
-    cal = Calendar.from_ical(resp.content)
+    # Tockify feeds ship "P15M" (invalid; means PT15M) in REFRESH-INTERVAL /
+    # X-PUBLISHED-TTL, which strict icalendar versions reject outright.
+    raw = re.sub(rb"^((?:REFRESH-INTERVAL[^:]*|X-PUBLISHED-TTL):P)(\d+M)(?=\r?$)",
+                 rb"\1T\2", resp.content, flags=re.M)
+    cal = Calendar.from_ical(raw)
     events = []
 
     for component in cal.walk():
