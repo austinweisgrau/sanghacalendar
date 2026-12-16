@@ -320,8 +320,9 @@ def admin_ingest():
     body = request.get_json(silent=True)
     if not body or "events" not in body:
         return jsonify({"error": "expected {events: [...]}"}), 400
-    n = upsert_dicts(body["events"])
-    dedup_events()
+    events = body["events"]
+    n = upsert_dicts(events)
+    dedup_events(org_ids={e.get("org_id") for e in events if isinstance(e, dict)})
     return jsonify({"upserted": n})
 
 

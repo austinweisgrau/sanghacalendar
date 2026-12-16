@@ -167,7 +167,7 @@ def upsert_dicts(events: list[dict]) -> int:
         return cur.rowcount
 
 
-def dedup_events() -> int:
+def dedup_events(org_ids: Optional[set[str]] = None) -> int:
     """
     Remove duplicate events that represent the same real occurrence.
     Duplicates arise when the same iCal feed mixes UTC (Z) and TZID-local timestamps
@@ -176,6 +176,9 @@ def dedup_events() -> int:
     Strategy: group by (org_id, title), parse all start_times to UTC, and delete
     any event within 2 minutes of another in the same group, preferring the one
     whose start_time contains a timezone offset.
+
+    If org_ids is given, only those orgs are scanned (used by the admin ingest
+    endpoint so each batch doesn't rescan the whole table).
     """
     def _parse_utc(s: str) -> datetime | None:
         if not s:
@@ -191,38 +194,48 @@ def dedup_events() -> int:
                 continue
         return None
 
+    def _has_tz(start: str) -> bool:
+        return "+" in start or start.endswith("Z")
+
+    sql = "SELECT id, org_id, title, start_time FROM events"
+    params: list = []
+    if org_ids is not None:
+        org_ids = [o for o in org_ids if o]
+        if not org_ids:
+            return 0
+        sql += f" WHERE org_id IN ({','.join('?' * len(org_ids))})"
+        params = org_ids
     with _conn() as c:
-        rows = c.execute("SELECT id, org_id, title, start_time FROM events").fetchall()
+        rows = c.execute(sql, params).fetchall()
 
     by_key: dict[tuple, list] = {}
     for row in rows:
-        key = (row["org_id"], row["title"])
-        by_key.setdefault(key, []).append(dict(row))
+        t = _parse_utc(row["start_time"])
+        if t is not None:
+            by_key.setdefault((row["org_id"], row["title"]), []).append(
+                (t, row["id"], row["start_time"])
+            )
 
     to_delete: set[str] = set()
     for group in by_key.values():
         if len(group) < 2:
             continue
-        # Annotate with parsed UTC time
-        parsed = [(e, _parse_utc(e["start_time"])) for e in group]
-        parsed = [(e, t) for e, t in parsed if t is not None]
-        # Find pairs within 2 minutes of each other
-        for i, (e1, t1) in enumerate(parsed):
-            for e2, t2 in parsed[i + 1:]:
-                if abs((t1 - t2).total_seconds()) <= 120:
-                    # Prefer the one with explicit timezone offset in the string
-                    has_tz1 = "+" in e1["start_time"] or e1["start_time"].endswith("Z")
-                    has_tz2 = "+" in e2["start_time"] or e2["start_time"].endswith("Z")
-                    if has_tz1 and not has_tz2:
-                        to_delete.add(e2["id"])
-                    elif has_tz2 and not has_tz1:
-                        to_delete.add(e1["id"])
-                    else:
-                        # Both or neither have tz — delete the one with .000
-                        if ".000" in e1["start_time"]:
-                            to_delete.add(e1["id"])
-                        else:
-                            to_delete.add(e2["id"])
+        # Sorted sweep: only compare events within 2 minutes of each other
+        group.sort()
+        for i, (t1, id1, s1) in enumerate(group):
+            for t2, id2, s2 in group[i + 1:]:
+                if (t2 - t1).total_seconds() > 120:
+                    break
+                tz1, tz2 = _has_tz(s1), _has_tz(s2)
+                if tz1 and not tz2:
+                    to_delete.add(id2)
+                elif tz2 and not tz1:
+                    to_delete.add(id1)
+                elif ".000" in s1:
+                    # Both or neither have tz — delete the one with .000
+                    to_delete.add(id1)
+                else:
+                    to_delete.add(id2)
 
     if not to_delete:
         return 0
