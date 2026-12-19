@@ -6,7 +6,7 @@
 
 import crypto from "crypto";
 
-const APP_URL      = "https://sangha-calendar.fly.dev";
+const APP_URL      = process.env.APP_URL || "https://sangha-calendar.fly.dev";
 const INGEST_TOKEN = (await Bun.file("/workspace/group/memory/sangha-ingest-token.txt").text()).trim();
 
 // ── Recurring sits (sourced from meditations.html) ────────────────────────────
@@ -43,6 +43,9 @@ const SITS = [
   {
     org_id: "bay_zen", org_name: "Bay Zen Center",
     title: "Zazen",
+    // From bayzen.org/calendar: winter break (reopens Jan 6 2027), 2027 closures
+    closed: [["2026-12-14", "2027-01-05"], ["2027-05-28", "2027-05-31"], ["2027-07-03", "2027-07-05"],
+             ["2027-08-08", "2027-09-08"], ["2027-11-22", "2027-11-25"], ["2027-12-18", "2028-01-04"]],
     days: ["Wednesday"], time: { h: 19, m: 0 }, duration_min: 60,
     address: "3824 Grand Ave", city: "Oakland", state: "CA", neighborhood: "Grand Lake",
     lat: 37.8145, lng: -122.2286, tradition: "zen", location_type: "in-person",
@@ -213,6 +216,7 @@ const SITS = [
   {
     org_id: "berkeley_zen_center", org_name: "Berkeley Zen Center",
     title: "Morning Zazen",
+    closed: [["2026-12-13", "2027-01-01"]], // winter interim Dec 14–31 + Jan 1 zendo holiday
     days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     time: { h: 6, m: 0 }, duration_min: 90,
     address: "1931 Russell St", city: "Berkeley", state: "CA", neighborhood: "South Berkeley",
@@ -223,6 +227,7 @@ const SITS = [
   {
     org_id: "berkeley_zen_center", org_name: "Berkeley Zen Center",
     title: "Evening Zazen",
+    closed: [["2026-12-25", "2027-01-01"]], // winter interim Dec 14–31 + Jan 1 zendo holiday
     days: ["Monday","Tuesday","Wednesday","Thursday","Friday"],
     time: { h: 17, m: 40 }, duration_min: 50,
     address: "1931 Russell St", city: "Berkeley", state: "CA", neighborhood: "South Berkeley",
@@ -233,11 +238,21 @@ const SITS = [
   {
     org_id: "berkeley_zen_center", org_name: "Berkeley Zen Center",
     title: "Evening Drop-In Zazen",
+    closed: [["2026-12-13", "2027-01-01"]], // winter interim Dec 14–31 + Jan 1 zendo holiday
     days: ["Wednesday"], time: { h: 19, m: 10 }, duration_min: 110,
     address: "1931 Russell St", city: "Berkeley", state: "CA", neighborhood: "South Berkeley",
     lat: 37.8582, lng: -122.2705, tradition: "zen", location_type: "in-person",
     notes: "In-person only. Zazen + dharma reading and discussion. Open to all.",
     source_url: "https://berkeleyzencenter.org", event_url: "https://berkeleyzencenter.org/weekly-schedule/",
+  },
+  {
+    org_id: "berkeley_zen_center", org_name: "Berkeley Zen Center",
+    title: "New Year's Eve Sitting and Gathering",
+    days: ["Thursday"], dates: ["2026-12-31"], time: { h: 20, m: 0 }, duration_min: 240,
+    address: "1931 Russell St", city: "Berkeley", state: "CA", neighborhood: "South Berkeley",
+    lat: 37.8582, lng: -122.2705, tradition: "zen", location_type: "in-person",
+    notes: "BZC's traditional New Year's Eve: an evening of zazen and kinhin, followed by a bonfire and refreshments on the patio. 8pm–midnight.",
+    source_url: "https://berkeleyzencenter.org", event_url: "https://berkeleyzencenter.org/",
   },
 
   // Ewam Choden — weekly Sunday public meditation (Sakya Tibetan, Kensington)
@@ -7611,7 +7626,15 @@ function generateInstances(sit, days_ahead = 90) {
     // Skip holiday closures: closed = [["YYYY-MM-DD", "YYYY-MM-DD"], ...] (inclusive)
     if (sit.closed) {
       const dateStr = `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
-      if (sit.closed.some(([from, to]) => dateStr >= from && dateStr <= to)) continue;
+      if (sit.closed.some(([from, to]) => dateStr >= from && dateStr <= to)) {
+        // Instance may already be in the DB from an earlier seed run (closure
+        // announced later) — record its id so we can retract it.
+        const start = new Date(date);
+        start.setHours(sit.time.h, sit.time.m, 0, 0);
+        const startStr = `${dateStr}T${pad(start.getHours())}:${pad(start.getMinutes())}:00`;
+        CLOSED_IDS.push(eventId(sit.org_id, sit.title, startStr));
+        continue;
+      }
     }
 
     // If week_of_month provided, only generate on nth occurrence of weekday in month
@@ -7658,7 +7681,8 @@ function generateInstances(sit, days_ahead = 90) {
   return events;
 }
 
-// Generate all instances
+// Generate all instances (also fills CLOSED_IDS)
+const CLOSED_IDS = [];
 const allEvents = SITS.flatMap(s => generateInstances(s, 90));
 console.log(`Generated ${allEvents.length} event instances from ${SITS.length} recurring sits`);
 
@@ -7689,3 +7713,14 @@ for (let i = 0; i < allEvents.length; i += BATCH) {
   upserted += (await resp.json()).upserted || 0;
 }
 console.log(`✓ ${upserted} events upserted`);
+
+// Retract previously-seeded instances that fall on announced closures.
+if (CLOSED_IDS.length) {
+  const resp = await fetch(`${APP_URL}/api/admin/events/delete`, {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${INGEST_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: CLOSED_IDS }),
+  });
+  if (resp.ok) console.log(`✓ ${(await resp.json()).deleted} closed-date instances retracted (${CLOSED_IDS.length} checked)`);
+  else console.error(`Closure retraction failed: ${resp.status} ${await resp.text()}`);
+}

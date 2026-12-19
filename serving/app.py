@@ -16,6 +16,7 @@ from data.store import (
     add_submission,
     add_subscriber,
     dedup_events,
+    delete_manual_events,
     get_active_subscribers,
     get_corrections,
     get_submissions,
@@ -324,6 +325,17 @@ def admin_ingest():
     n = upsert_dicts(events)
     dedup_events(org_ids={e.get("org_id") for e in events if isinstance(e, dict)})
     return jsonify({"upserted": n})
+
+
+@app.route("/api/admin/events/delete", methods=["POST"])
+def admin_delete_events():
+    auth = request.headers.get("Authorization", "")
+    if not INGEST_TOKEN or auth != f"Bearer {INGEST_TOKEN}":
+        return jsonify({"error": "unauthorized"}), 401
+    body = request.get_json(silent=True)
+    if not body or not isinstance(body.get("ids"), list):
+        return jsonify({"error": "expected {ids: [...]}"}), 400
+    return jsonify({"deleted": delete_manual_events(body["ids"])})
 
 
 @app.route("/api/health")

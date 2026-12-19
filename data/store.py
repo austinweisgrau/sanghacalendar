@@ -167,6 +167,21 @@ def upsert_dicts(events: list[dict]) -> int:
         return cur.rowcount
 
 
+def delete_manual_events(ids: list[str]) -> int:
+    """Delete seeded (source='manual') events by id. Used to retract
+    recurring-sit instances that fall on announced closures. Scraped/feed
+    events are never touched — the source is the authority for those."""
+    ids = [i for i in ids if isinstance(i, str)]
+    if not ids:
+        return 0
+    with _conn() as c:
+        cur = c.executemany(
+            "DELETE FROM events WHERE id = ? AND source = 'manual'",
+            [(i,) for i in ids],
+        )
+        return cur.rowcount
+
+
 def dedup_events(org_ids: Optional[set[str]] = None) -> int:
     """
     Remove duplicate events that represent the same real occurrence.
