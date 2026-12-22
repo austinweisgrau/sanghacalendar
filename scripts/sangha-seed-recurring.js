@@ -137,6 +137,7 @@ const SITS = [
     address: "300 Page St", city: "San Francisco", state: "CA", neighborhood: "Hayes Valley",
     lat: 37.7730, lng: -122.4248, tradition: "zen", location_type: "in-person",
     notes: "Soto Zen. Public welcome. Please arrive on time.",
+    closed: [["2026-12-25", "2026-12-25"], ["2027-01-01", "2027-01-01"], ["2027-01-18", "2027-01-18"], ["2027-02-15", "2027-02-15"]], // "City Center zendo is closed on federal holidays"
     source_url: "https://sfzc.org", event_url: "https://sfzc.org/calendar",
   },
   {
@@ -146,6 +147,7 @@ const SITS = [
     address: "300 Page St", city: "San Francisco", state: "CA", neighborhood: "Hayes Valley",
     lat: 37.7730, lng: -122.4248, tradition: "zen", location_type: "in-person",
     notes: "Zazen followed by dharma talk at 10am. All welcome.",
+    closed: [["2026-12-25", "2026-12-25"], ["2027-01-01", "2027-01-01"], ["2027-01-18", "2027-01-18"], ["2027-02-15", "2027-02-15"]], // "City Center zendo is closed on federal holidays"
     source_url: "https://sfzc.org", event_url: "https://sfzc.org/calendar",
   },
   {
@@ -167,6 +169,7 @@ const SITS = [
     lat: 37.7609, lng: -122.4353, tradition: "zen", location_type: "in-person",
     identity_focus: "LGBTQ+",
     notes: "Soto Zen temple for LGBTQ+ community and allies. Morning service follows zazen.",
+    closed: [["2026-12-24", "2026-12-27"], ["2027-01-01", "2027-01-02"]], // hszc.org/updates "Holiday Closures" 11/26/2026
     source_url: "https://hszc.org", event_url: "https://hszc.org/schedule",
   },
   {
@@ -177,6 +180,7 @@ const SITS = [
     lat: 37.7609, lng: -122.4353, tradition: "zen", location_type: "in-person",
     identity_focus: "LGBTQ+",
     notes: "Soto Zen. Evening service follows zazen.",
+    closed: [["2026-12-24", "2026-12-27"], ["2027-01-01", "2027-01-02"]], // hszc.org/updates "Holiday Closures" 11/26/2026
     source_url: "https://hszc.org", event_url: "https://hszc.org/schedule",
   },
   {
@@ -187,6 +191,7 @@ const SITS = [
     lat: 37.7609, lng: -122.4353, tradition: "zen", location_type: "hybrid",
     identity_focus: "LGBTQ+",
     notes: "Zazen 6:30am, then 9:30am zazen + 10:30am dharma talk. Zoom starts 9am.",
+    closed: [["2026-12-24", "2026-12-27"], ["2027-01-01", "2027-01-02"]], // hszc.org/updates "Holiday Closures" 11/26/2026
     source_url: "https://hszc.org", event_url: "https://hszc.org/schedule",
   },
 
