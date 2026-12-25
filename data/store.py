@@ -6,8 +6,10 @@ On Fly.io: persistent volume mounted at /data, DB_PATH=/data/sangha.db.
 """
 
 import hashlib
+import html
 import json
 import os
+import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -80,6 +82,23 @@ CREATE TABLE IF NOT EXISTS corrections (
 """
 
 
+_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+
+
+def clean_title(title):
+    """Strip HTML tags and decode entities from feed titles.
+
+    Some iCal feeds (e.g. Shambhala Berkeley) put markup in SUMMARY:
+    "Winter Retreat: <em>Contemplations</em>", "Ani&nbsp;Pema". Event ids are
+    hashed client-side from the raw title, so cleaning here keeps ids stable.
+    """
+    if not isinstance(title, str) or ("<" not in title and "&" not in title):
+        return title
+    t = html.unescape(_TAG_RE.sub("", html.unescape(title)))
+    return _WS_RE.sub(" ", t.replace("\xa0", " ")).strip() or title
+
+
 def _conn() -> sqlite3.Connection:
     c = sqlite3.connect(DB_PATH)
     c.row_factory = sqlite3.Row
@@ -102,13 +121,21 @@ def init_db() -> None:
             c.execute("CREATE INDEX IF NOT EXISTS idx_events_location_type ON events(location_type)")
         except sqlite3.OperationalError:
             pass  # column already exists
+        # Repair titles stored with raw HTML before clean_title existed.
+        dirty = c.execute(
+            "SELECT id, title FROM events WHERE title LIKE '%<%' OR title LIKE '%&%'"
+        ).fetchall()
+        fixes = [(clean_title(r["title"]), r["id"]) for r in dirty]
+        fixes = [f for f, r in zip(fixes, dirty) if f[0] != r["title"]]
+        if fixes:
+            c.executemany("UPDATE events SET title = ? WHERE id = ?", fixes)
 
 
 def upsert_events(events: list[Event]) -> int:
     """Insert or update events. Returns rowcount."""
     rows = [
         (
-            e.id, e.org_id, e.org_name, e.title, e.start_time, e.end_time,
+            e.id, e.org_id, e.org_name, clean_title(e.title), e.start_time, e.end_time,
             e.address, e.city, e.state, e.neighborhood, e.lat, e.lng,
             e.tradition.value if hasattr(e.tradition, "value") else e.tradition,
             e.location_type.value if hasattr(e.location_type, "value") else e.location_type,
@@ -128,6 +155,7 @@ def upsert_events(events: list[Event]) -> int:
                 source, source_url, event_url, last_verified, recurrence, notes
             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             ON CONFLICT(id) DO UPDATE SET
+                title         = excluded.title,
                 last_verified = excluded.last_verified,
                 end_time      = excluded.end_time,
                 location_type = excluded.location_type,
@@ -148,13 +176,17 @@ _COLUMNS = [
 
 def upsert_dicts(events: list[dict]) -> int:
     """Upsert raw event dicts (e.g. from Abraxis POST). Returns rowcount."""
-    rows = [tuple(e.get(col) for col in _COLUMNS) for e in events]
+    rows = [
+        tuple(clean_title(e.get(col)) if col == "title" else e.get(col) for col in _COLUMNS)
+        for e in events
+    ]
     with _conn() as c:
         cur = c.executemany(
             f"""
             INSERT INTO events ({', '.join(_COLUMNS)})
             VALUES ({', '.join(['?'] * len(_COLUMNS))})
             ON CONFLICT(id) DO UPDATE SET
+                title         = excluded.title,
                 last_verified = excluded.last_verified,
                 end_time      = excluded.end_time,
                 location_type = excluded.location_type,
