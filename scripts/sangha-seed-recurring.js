@@ -137,7 +137,7 @@ const SITS = [
     address: "300 Page St", city: "San Francisco", state: "CA", neighborhood: "Hayes Valley",
     lat: 37.7730, lng: -122.4248, tradition: "zen", location_type: "in-person",
     notes: "Soto Zen. Public welcome. Please arrive on time.",
-    closed: [["2026-12-25", "2026-12-25"], ["2027-01-01", "2027-01-01"], ["2027-01-18", "2027-01-18"], ["2027-02-15", "2027-02-15"]], // "City Center zendo is closed on federal holidays"
+    closed: [["2026-12-25", "2026-12-25"], ["2026-12-30", "2026-12-30"], ["2027-01-01", "2027-01-01"], ["2027-01-18", "2027-01-18"], ["2027-02-15", "2027-02-15"]], // "City Center zendo is closed on federal holidays"; 12/30 "Temple Closed" per sfzc.org/calendar
     source_url: "https://sfzc.org", event_url: "https://sfzc.org/calendar",
   },
   {
@@ -157,6 +157,7 @@ const SITS = [
     address: "300 Page St", city: "San Francisco", state: "CA", neighborhood: "Hayes Valley",
     lat: 37.7730, lng: -122.4248, tradition: "zen", location_type: "online",
     notes: "Online only via Zoom. Check sfzc.org for link.",
+    closed: [["2026-12-31", "2026-12-31"]], // "Thursday Drop-in Practice Session, not meeting 12/31"
     source_url: "https://sfzc.org", event_url: "https://sfzc.org/calendar",
   },
 
@@ -324,6 +325,15 @@ const SITS = [
     lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "hybrid",
     notes: "Open to all, no registration required. 8:15am zazen instruction, 9:30am sitting meditation, 10am public Dharma talk (in-person + Online Zendo livestream), 11am discussion, 11:20am tea.",
     source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://sfzc.org/calendar",
+  },
+  {
+    org_id: "green_gulch_farm", org_name: "Green Gulch Farm Zen Center",
+    title: "New Year's Eve Celebration",
+    days: ["Thursday"], dates: ["2026-12-31"], time: { h: 20, m: 0 }, duration_min: 300,
+    address: "1601 Shoreline Hwy", city: "Muir Beach", state: "CA", neighborhood: "Muir Beach / West Marin",
+    lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "in-person",
+    notes: "Led by Abbot Jiryu Rutschman-Byler: a night of zazen, a bonfire, noodles and hot cider; at midnight, taking turns ringing the bonsho bell 108 times. 8pm–1am. Registration required, capped ($70 standard / $63 members / $85 benefactor; discounts via rezoffice@sfzc.org).",
+    source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://www.sfzc.org/event/new-years-eve-celebration-at-green-gulch-farm-ggf-12-31/",
   },
 
   // San Francisco Shambhala Center (Glen Park)
