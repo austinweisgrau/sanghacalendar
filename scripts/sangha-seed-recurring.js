@@ -11,6 +11,13 @@ const INGEST_TOKEN = (await Bun.file("/workspace/group/memory/sangha-ingest-toke
 
 // ── Recurring sits (sourced from meditations.html) ────────────────────────────
 
+// sfzc.org NYE event page, posted 12/30–31/2026: "Green Gulch Farm is experiencing a power
+// outage that is expected to continue for a few days." Remove once lifted.
+const GGF_OUTAGE_2026 = {
+  from: "2026-12-31", to: "2027-01-03",
+  text: "Power outage at Green Gulch (expected to last a few days, per SFZC 12/31). Bring rain gear and a flashlight for uneven terrain; call 415.383.3134 to confirm before going.",
+};
+
 const SITS = [
   // Berkeley Shambhala
   {
@@ -305,6 +312,7 @@ const SITS = [
     address: "1601 Shoreline Hwy", city: "Muir Beach", state: "CA", neighborhood: "Muir Beach / West Marin",
     lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "in-person",
     notes: "Daily morning zazen open to public. Schedule varies — call office at 415.383.3134 to confirm. No Tuesday zazen.",
+    advisories: [GGF_OUTAGE_2026],
     source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://sfzc.org/locations/green-gulch-farm/zen-meditation-practice-green-gulch/daily-schedule-green-gulch",
   },
   {
@@ -315,6 +323,7 @@ const SITS = [
     address: "1601 Shoreline Hwy", city: "Muir Beach", state: "CA", neighborhood: "Muir Beach / West Marin",
     lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "in-person",
     notes: "Evening zazen open to public. Schedule varies — call office at 415.383.3134 to confirm.",
+    advisories: [GGF_OUTAGE_2026],
     source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://sfzc.org/locations/green-gulch-farm/zen-meditation-practice-green-gulch/daily-schedule-green-gulch",
   },
   {
@@ -324,6 +333,7 @@ const SITS = [
     address: "1601 Shoreline Hwy", city: "Muir Beach", state: "CA", neighborhood: "Muir Beach / West Marin",
     lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "hybrid",
     notes: "Open to all, no registration required. 8:15am zazen instruction, 9:30am sitting meditation, 10am public Dharma talk (in-person + Online Zendo livestream), 11am discussion, 11:20am tea.",
+    advisories: [GGF_OUTAGE_2026],
     source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://sfzc.org/calendar",
   },
   {
@@ -333,6 +343,7 @@ const SITS = [
     address: "1601 Shoreline Hwy", city: "Muir Beach", state: "CA", neighborhood: "Muir Beach / West Marin",
     lat: 37.8694, lng: -122.5630, tradition: "zen", location_type: "in-person",
     notes: "Led by Abbot Jiryu Rutschman-Byler: a night of zazen, a bonfire, noodles and hot cider; at midnight, taking turns ringing the bonsho bell 108 times. 8pm–1am. Registration required, capped ($70 standard / $63 members / $85 benefactor; discounts via rezoffice@sfzc.org).",
+    advisories: [GGF_OUTAGE_2026],
     source_url: "https://sfzc.org/green-gulch-farm", event_url: "https://www.sfzc.org/event/new-years-eve-celebration-at-green-gulch-farm-ggf-12-31/",
   },
 
@@ -7690,10 +7701,20 @@ function generateInstances(sit, days_ahead = 90) {
       event_url:          sit.event_url,
       last_verified:      new Date().toISOString().slice(0, 10),
       recurrence:         (sit.dates || sit.week_of_month) ? "monthly" : "weekly",
-      notes:              sit.notes || null,
+      notes:              advisoryNotes(sit, startStr.slice(0, 10)),
     });
   }
   return events;
+}
+
+// Date-scoped notices: advisories = [{ from, to, text }] (inclusive YYYY-MM-DD).
+// Prepended to notes for instances in range, e.g. a temporary power outage.
+function advisoryNotes(sit, dateStr) {
+  const active = (sit.advisories || [])
+    .filter(a => dateStr >= a.from && dateStr <= a.to)
+    .map(a => `⚠️ ${a.text}`);
+  const parts = [...active, sit.notes].filter(Boolean);
+  return parts.length ? parts.join(" ") : null;
 }
 
 // Generate all instances (also fills CLOSED_IDS)
