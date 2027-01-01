@@ -7081,14 +7081,14 @@ CENTERS = {
         "id": "kingfisher_sangha_schenectady",
         "name": "Kingfisher Sangha",
         "tradition": "zen",
-        "url": "https://kingfishersangha.com",
+        "url": "https://www.kingfishersangha.com",
         "address": "1221 Wendell Ave",
         "city": "Schenectady",
         "state": "NY",
         "zip": "12308",
         "neighborhood": "Woodlawn",
-        "lat": 42.8033,
-        "lng": -73.9507,
+        "lat": 42.8168,
+        "lng": -73.9219,
         "description": (
             "Kingfisher Sangha is a Plum Village / Thich Nhat Hanh community in the "
             "Capital Region of New York State, practicing mindfulness in the Order of "

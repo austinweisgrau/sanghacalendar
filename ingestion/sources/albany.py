@@ -69,13 +69,13 @@ CENTERS = {
     "kingfisher_sangha_schenectady": Center(
         id="kingfisher_sangha_schenectady",
         name="Kingfisher Sangha",
-        url="https://kingfishersangha.com",
+        url="https://www.kingfishersangha.com",
         address="1221 Wendell Ave",
         city="Schenectady",
         state="NY",
         zip_code="12308",
-        lat=42.8033,
-        lng=-73.9507,
+        lat=42.8168,
+        lng=-73.9219,
         neighborhood="Woodlawn",
         tradition=Tradition.ZEN,
         notes=(
@@ -85,7 +85,7 @@ CENTERS = {
             "Unitarian Universalist Society of Schenectady, 1221 Wendell Ave — hybrid "
             "in-person and Zoom, all welcome, handicap accessible. Multiple sub-groups "
             "meet throughout the week via Zoom: Kingfisher North (Tuesdays 7pm), "
-            "Kingfisher East (Wednesdays 5pm), Kingfisher Sun (Thursdays 1:30pm). "
+            "Kingfisher Sun (Thursdays 1:30pm), Kingfisher Village (Saturdays 10am), plus a weekday 7:30am Zoom meditation. "
             "Contact: kingfishersanghany@gmail.com. kingfishersangha.com."
         ),
     ),
@@ -162,12 +162,6 @@ CENTERS = {
 # ---------------------------------------------------------------------------
 
 ICAL_FEEDS = {
-    "kingfisher_sangha_schenectady": {
-        # WordPress Events Calendar (ECPv6) iCal export.
-        # Verified working 2026-07-13: returns multiple recurring sits for all
-        # Kingfisher sub-groups (South in-person Schenectady, North/East/Sun/Village Zoom).
-        # Enrichment will classify location_type per event (in-person vs online).
-        "url": "https://kingfishersangha.com/events/?ical=1",
-        "filter_to_sits": True,
-    },
+    # kingfisher_sangha_schenectady: WordPress iCal died when the site moved to
+    # Squarespace (~Dec 2026); sits are now seeded in scripts/sangha-seed-recurring.js.
 }

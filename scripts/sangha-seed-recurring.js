@@ -5644,6 +5644,55 @@ const SITS = [
   // ── Albany, NY Capital Region — Phase 3 (heartbeat 87) ──────────────────
   // Shambhala Cologne iCal server (shambhala-koeln.de) timing out; seeding recurring.
 
+  // ── Kingfisher Sangha — Plum Village / Thich Nhat Hanh, Capital Region NY (heartbeat 138)
+  // Old WordPress iCal (kingfishersangha.com/events/?ical=1) 404s since the site moved to
+  // Squarespace (~Dec 2026). Schedule from www.kingfishersangha.com/sits-1, verified 2027-01-01.
+  {
+    org_id: "kingfisher_sangha_schenectady", org_name: "Kingfisher Sangha",
+    title: "Kingfisher South — Sunday Sit",
+    days: ["Sunday"], time: { h: 16, m: 30 }, duration_min: 90,
+    address: "1221 Wendell Ave", city: "Schenectady", state: "NY", neighborhood: "Woodlawn",
+    lat: 42.8168, lng: -73.9219, tradition: "zen", location_type: "hybrid",
+    notes: "Weekly hybrid sit (4:30–6pm ET) in the Fireplace Room, Unitarian Universalist Society of Schenectady, 1221 Wendell Ave; also on Zoom. Sitting and walking meditation, a reading from Thich Nhat Hanh, sharing, dedication. Handicap accessible; all welcome, no experience needed. If arriving after 4:45, go around the building to the right for the direct Fireplace Room entrance. Contact Tamara: tcgeveci@gmail.com. Zoom link is sent in Kingfisher's bi-monthly email newsletter (sign up at kingfishersangha.com).",
+    source_url: "https://www.kingfishersangha.com", event_url: "https://www.kingfishersangha.com/sits-1",
+  },
+  {
+    org_id: "kingfisher_sangha_schenectady", org_name: "Kingfisher Sangha",
+    title: "Weekday Morning Meditation",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], time: { h: 7, m: 30 }, duration_min: 30,
+    address: "1221 Wendell Ave", city: "Schenectady", state: "NY", neighborhood: "Woodlawn",
+    lat: 42.8168, lng: -73.9219, tradition: "zen", location_type: "online",
+    notes: "Online only via Zoom (7:30–8am ET): 15 minutes guided + 15 minutes silent meditation. Come as often as you wish. Contact Linda: revlin23@gmail.com. Zoom link is sent in Kingfisher's bi-monthly email newsletter (sign up at kingfishersangha.com).",
+    source_url: "https://www.kingfishersangha.com", event_url: "https://www.kingfishersangha.com/sits-1",
+  },
+  {
+    org_id: "kingfisher_sangha_schenectady", org_name: "Kingfisher Sangha",
+    title: "Kingfisher North — Tuesday Sit",
+    days: ["Tuesday"], time: { h: 19, m: 0 }, duration_min: 60,
+    address: "1221 Wendell Ave", city: "Schenectady", state: "NY", neighborhood: "Woodlawn",
+    lat: 42.8168, lng: -73.9219, tradition: "zen", location_type: "online",
+    notes: "Online only via Zoom, weekly (7–8pm ET). Plum Village-style sit: meditation, reading, sharing. Contact Shannon: shanoid129@yahoo.com. Zoom link is sent in Kingfisher's bi-monthly email newsletter (sign up at kingfishersangha.com).",
+    source_url: "https://www.kingfishersangha.com", event_url: "https://www.kingfishersangha.com/sits-1",
+  },
+  {
+    org_id: "kingfisher_sangha_schenectady", org_name: "Kingfisher Sangha",
+    title: "Kingfisher Sun — Thursday Sit",
+    days: ["Thursday"], time: { h: 13, m: 30 }, duration_min: 60,
+    address: "1221 Wendell Ave", city: "Schenectady", state: "NY", neighborhood: "Woodlawn",
+    lat: 42.8168, lng: -73.9219, tradition: "zen", location_type: "online",
+    notes: "Online only via Zoom, weekly (1:30–2:30pm ET). Plum Village-style sit: meditation, reading, sharing. Contact Starr: starrregan@aol.com. Zoom link is sent in Kingfisher's bi-monthly email newsletter (sign up at kingfishersangha.com).",
+    source_url: "https://www.kingfishersangha.com", event_url: "https://www.kingfishersangha.com/sits-1",
+  },
+  {
+    org_id: "kingfisher_sangha_schenectady", org_name: "Kingfisher Sangha",
+    title: "Kingfisher Village — Saturday Sit",
+    days: ["Saturday"], time: { h: 10, m: 0 }, duration_min: 60,
+    address: "1221 Wendell Ave", city: "Schenectady", state: "NY", neighborhood: "Woodlawn",
+    lat: 42.8168, lng: -73.9219, tradition: "zen", location_type: "online",
+    notes: "Online only via Zoom, weekly (10–11am ET). Plum Village-style sit: meditation, reading, sharing. Contact Melissa: med627@gmail.com. Zoom link is sent in Kingfisher's bi-monthly email newsletter (sign up at kingfishersangha.com).",
+    source_url: "https://www.kingfishersangha.com", event_url: "https://www.kingfishersangha.com/sits-1",
+  },
+
   // ── Shambhala Meditation Center of Albany — 747 Madison Ave Suite 202, Albany NY 12208
   // Tibetan Vajrayana (Shambhala / Chögyam Trungpa lineage). Pine Hills neighborhood.
   // Monday 5:30–6:30pm open sitting. Free, no experience needed.
@@ -6980,7 +7029,7 @@ const SITS = [
     title: "Wednesday Morning Sit",
     days: ["Wednesday"], time: { h: 7, m: 0 }, duration_min: 60,
     address: "Kellogg Avenue (Yoga Center above Rao's Cafe)", city: "Amherst", state: "MA", neighborhood: "Downtown Amherst",
-    lat: 42.374, lng: -72.520, tradition: "plum_village", location_type: "in-person",
+    lat: 42.374, lng: -72.520, tradition: "zen", location_type: "in-person",
     notes: "Wednesday Morning Sit (7:00–8:00am ET) at Hopping Tree Sangha, Yoga Center above Rao's Cafe, Kellogg Avenue, Amherst MA 01002. In-person sitting + walking meditation in the Plum Village / Thich Nhat Hanh tradition. 1st Wednesday includes the 5 Mindfulness Trainings recitation. Drop-in welcome. Suggested donation $5/week. Contact: (413) 256-4516. hoppingtreesangha.com.",
     source_url: "https://hoppingtreesangha.com", event_url: "https://hoppingtreesangha.com/schedule/",
   },
@@ -7083,7 +7132,7 @@ const SITS = [
     title: "Sunday Evening Sit",
     days: ["Sunday"], time: { h: 18, m: 30 }, duration_min: 90,
     address: "160 Presumpscot Street", city: "Portland", state: "ME", neighborhood: "East Deering, Portland",
-    lat: 43.6770, lng: -70.2495, tradition: "plum_village", location_type: "in-person",
+    lat: 43.6770, lng: -70.2495, tradition: "zen", location_type: "in-person",
     notes: "Sunday Evening Sit (6:30–8:00pm ET) at Peaceful Harbor Sangha, 160 Presumpscot Street, Portland ME 04103. In-person sitting and walking meditation in the Plum Village / Thich Nhat Hanh tradition. Lay-led community emphasizing understanding and loving-kindness. All backgrounds welcome. Contact: Peter Eglinton, peglinton@protonmail.com. peacefulharborsangha.org.",
     source_url: "https://www.peacefulharborsangha.org", event_url: "https://www.peacefulharborsangha.org/schedule",
   },
